@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/upload.js" defer></script>
+    <title>Carica File - Social Share App</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <!-- Include the navigation bar component -->
+            <div id="navbar"></div>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>Carica File, Foto e Video</h1>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <label for="fileInput">Seleziona file:</label>
+            <input type="file" id="fileInput" name="file" multiple required />
+            <button type="submit">Carica</button>
+        </form>
+        <div id="uploadProgress"></div>
+    </main>
+    <script>
+        // Load the navbar component
+        fetch('components/navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar').innerHTML = data;
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Profilo Utente</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <!-- Include the navigation bar component -->
+            <div id="navbar"></div>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>Profilo di Michael Tifi</h1>
+        <section class="user-info">
+            <h2>Informazioni Personali</h2>
+            <p>Nome: Michael Tifi</p>
+            <p>Email: michael@example.com</p>
+            <p>Bio: Appassionato di tecnologia e sviluppo web.</p>
+        </section>
+        <section class="uploaded-content">
+            <h2>Contenuti Caricati</h2>
+            <div class="content-list">
+                <div class="content-item">
+                    <h3>Foto</h3>
+                    <img src="uploads/photo1.jpg" alt="Descrizione foto" />
+                </div>
+                <div class="content-item">
+                    <h3>Video</h3>
+                    <video controls>
+                        <source src="uploads/video1.mp4" type="video/mp4">
+                        Il tuo browser non supporta il video.
+                    </video>
+                </div>
+                <div class="content-item">
+                    <h3>File</h3>
+                    <a href="uploads/document1.pdf" download>Scarica documento1.pdf</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="js/app.js"></script>
+    <script>
+        // Load the navbar component
+        fetch('components/navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar').innerHTML = data;
+            });
+    </script>
+</body>
+</html>
